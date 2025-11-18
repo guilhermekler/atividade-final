@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio de Guilherme Kler</title>
+    <!-- Carrega o Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Ícones -->
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    
+    <style>
+        /* Fonte Poppins */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+    </style>+
+</head>
+<body class="bg-gray-900 text-gray-100">
+
+    <!-- Cabeçalho e Navegação -->
+    <header class="bg-gray-800 shadow sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-teal-500">Guilherme Kler Marques</a>
+            
+            <!-- Links do Desktop -->
+            <div class="hidden md:flex space-x-6 items-center">
+                <a href="#home" class="text-gray-300 hover:text-teal-500 transition duration-300">Home</a>
+                <a href="#sobre" class="text-gray-300 hover:text-teal-500 transition duration-300">Sobre</a>
+                <a href="#projetos" class="text-gray-300 hover:text-teal-500 transition duration-300">Projetos</a>
+                <a href="curriculo.html" class="bg-teal-600 text-white px-4 py-2 rounded-md hover:bg-teal-700 transition duration-300">
+                    Meu Currículo
+                </a>
+            </div>
+
+            <!-- Botão do Menu Mobile -->
+            <div class="md:hidden">
+                <button id="menu-btn" class="text-gray-300 hover:text-teal-500 focus:outline-none">
+                    <ion-icon name="menu-outline" class="text-3xl" id="menu-icon"></ion-icon>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Menu Mobile (oculto por padrão) -->
+        <div id="mobile-menu" class="md:hidden hidden bg-gray-800 shadow-lg">
+            <a href="#home" class="block px-6 py-3 text-gray-300 hover:bg-gray-700 transition duration-300">Home</a>
+            <a href="#sobre" class="block px-6 py-3 text-gray-300 hover:bg-gray-700 transition duration-300">Sobre</a>
+            <a href="#projetos" class="block px-6 py-3 text-gray-300 hover:bg-gray-700 transition duration-300">Projetos</a>
+            <a href="curriculo.html" class="block px-6 py-3 bg-teal-600 text-white text-center rounded-b-md hover:bg-teal-700 transition duration-300">
+                Meu Currículo
+            </a>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="container mx-auto px-6 py-12">
+
+        <!-- Seção Home (Layout 2 Colunas) -->
+        <section id="home" class="min-h-[calc(100vh-80px)] flex items-center">
+            <div class="flex flex-col md:flex-row items-center w-full gap-8">
+                <!-- Coluna de Texto -->
+                <div class="md:w-1/2 text-center md:text-left">
+                    <h1 class="text-4xl md:text-5xl font-bold text-teal-500">Olá, eu sou Guilherme Kler</h1>
+                    <p class="mt-4 text-xl md:text-2xl text-gray-300">Técnico em Informática</p>
+                    <p class="mt-6 max-w-lg mx-auto md:mx-0 text-gray-400">
+                        Estudante do ensino médio técnico em TI, focado em tecnologia, inovação e criação de projetos práticos. Bem-vindo ao meu portfólio de projetos acadêmicos.
+                    </p>
+                    <a href="#projetos" class="mt-8 inline-block bg-teal-600 text-white px-6 py-3 rounded-md text-lg font-medium hover:bg-teal-700 transition duration-300">
+                        Ver Projetos
+                    </a>
+                </div>
+                <!-- Coluna de Imagem -->
+                <div class="md:w-1/2 flex justify-center">
+                    <img src="imagens/kler.jpg" alt="Iniciais de Guilherme Kler" class="rounded-full shadow-2xl w-64 h-64 md:w-96 md:h-96 object-cover">
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Sobre -->
+        <section id="sobre" class="py-20">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-100">Sobre Mim (Perfil Profissional)</h2>
+            <div class="max-w-4xl mx-auto bg-gray-800 p-10 rounded-lg shadow-lg">
+                <p class="text-lg text-gray-300 mb-4" style="text-align: justify;">
+                    Sou Guilherme, estudante do ensino médio técnico em TI no Senac. Gosto da área de tecnologia, inovação e criação de projetos práticos. Durante meus aprendizados, venho desenvolvendo programação, montagem e manutenção de computadores, além de realizar projetos experimentais e criativos para a solução de problemas técnicos.
+                </p>
+                <p class="text-lg text-gray-300" style="text-align: justify;">
+                    Tenho curiosidade e facilidade para aprender novas ferramentas. Valorizo o trabalho em equipe, a troca de ideias e a busca constante por aprimoramento. Meu propósito é continuar crescendo na área de tecnologia, contribuindo com soluções eficientes, inovadoras e criativas.
+                </p>
+            </div>
+        </section>
+
+        <!-- Seção Projetos -->
+        <section id="projetos" class="py-20">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-100">Projetos Acadêmicos</h2>
+            
+            <!-- Grid de Projetos -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Card Projeto 1: Linguagens (Roxo) -->
+                <a href="linguagens.html" class="block bg-gray-800 rounded-lg shadow-md overflow-hidden transform hover:scale-105 transition-transform duration-300">
+                    <img src="https://placehold.co/600x400/7C3AED/FFF?text=Linguagens" alt="Projeto de Linguagens" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-purple-400 mb-2">Linguagens</h3>
+                        <p class="text-gray-400"><b>Exclusão Digital:</b> Pesquisa sobre a falta de acesso e capacitação tecnológica no Brasil e o papel do governo em reverter este cenário.</p>
+                    </div>
+                </a>
+
+                <!-- Card Projeto 2: Ciências da Natureza (Verde) -->
+                <a href="natureza.html" class="block bg-gray-800 rounded-lg shadow-md overflow-hidden transform hover:scale-105 transition-transform duration-300">
+                    <img src="https://placehold.co/600x400/16A34A/FFF?text=C.+Natureza" alt="Projeto de Ciências da Natureza" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-green-400 mb-2">Ciências da Natureza</h3>
+                        <p class="text-gray-400"><b>Infecções Neurológicas:</b> Estudo de caso (Química/Biologia) sobre o diagnóstico de infecções através da eficácia de fármacos.</p>
+                    </div>
+                </a>
+
+                <!-- Card Projeto 3: Ciências Humanas (Laranja) -->
+                <a href="humanas.html" class="block bg-gray-800 rounded-lg shadow-md overflow-hidden transform hover:scale-105 transition-transform duration-300">
+                    <img src="https://placehold.co/600x400/EA580C/FFF?text=C.+Humanas" alt="Projeto de Ciências Humanas" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-orange-400 mb-2">Ciências Humanas</h3>
+                        <p class="text-gray-400"><b>Tratado de Versalhes:</b> Análise histórica das cláusulas do tratado pós-1ª Guerra e o sentimento de isolamento imposto à Alemanha.</p>
+                    </div>
+                </a>
+
+                <!-- Card Projeto 4: Matemática (Rosa) -->
+                <a href="matematica.html" class="block bg-gray-800 rounded-lg shadow-md overflow-hidden transform hover:scale-105 transition-transform duration-300">
+                    <img src="https://placehold.co/600x400/E11D48/FFF?text=Matemática" alt="Projeto de Matemática" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-rose-400 mb-2">Matemática</h3>
+                        <p class="text-gray-400"><b>Geometria Espacial:</b> Exercício prático de cálculo de volume, área de base e apótema de pirâmides hexagonais e quadrangulares.</p>
+                    </div>
+                </a>
+
+                <!-- Card Projeto 5: FTP (T.I.) (Azul) -->
+                <a href="ti.html" class="block bg-gray-800 rounded-lg shadow-md overflow-hidden transform hover:scale-105 transition-transform duration-300">
+                    <img src="https://placehold.co/600x400/2563EB/FFF?text=T.I." alt="Projeto de T.I." class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-blue-400 mb-2">Formação Téc. (T.I.)</h3>
+                        <p class="text-gray-400"><b>Currículo Web Interativo:</b> Projeto front-end (HTML/CSS/JS) para criar um currículo online com a biblioteca html2pdf.js para exportação.</p>
+                    </div>
+                </a>
+                
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-gray-800 text-gray-300 py-8 mt-12">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2025 Guilherme Kler Marques. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Script para Menu Mobile e Smooth Scroll -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+
+            // Toggle do menu mobile
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                // Alterna o ícone
+                const iconName = mobileMenu.classList.contains('hidden') ? 'menu-outline' : 'close-outline';
+                menuIcon.setAttribute('name', iconName);
+            });
+
+            // Fecha o menu mobile ao clicar em um link
+            mobileMenu.addEventListener('click', (e) => {
+                if (e.target.tagName === 'A') {
+                    mobileMenu.classList.add('hidden');
+                    menuIcon.setAttribute('name', 'menu-outline');
+                }
+            });
+
+            // Smooth scroll para links do desktop
+            document.querySelectorAll('header .hidden a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

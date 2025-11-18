@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currículo - Guilherme Kler Marques</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', Arial, sans-serif;
+        }
+
+        body {
+            /* MUDANÇA: Fundo escuro */
+            background: #111827; /* bg-gray-900 */
+            color: #e5e7eb; /* text-gray-200 */
+            line-height: 1.6;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            /* MUDANÇA: Container escuro */
+            background: #1f2937; /* bg-gray-800 */
+            padding: 45px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 35px;
+            padding-bottom: 15px;
+            /* MUDANÇA: Borda mais clara */
+            border-bottom: 2px solid #374151; /* border-gray-700 */
+        }
+
+        h1 {
+            font-size: 2.3rem;
+            /* MUDANÇA: Texto claro */
+            color: #f9fafb; /* text-gray-50 */
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #01920e; /* Cor de destaque mantida */
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-top: 12px;
+            font-size: 0.95rem;
+        }
+
+        .contact-item {
+            /* MUDANÇA: Texto claro */
+            color: #d1d5db; /* text-gray-300 */
+        }
+        
+        /* ADICIONADO: Estilo para o link de voltar */
+        .back-link-container {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+        }
+
+        .back-link {
+            background: #0d9488; /* bg-teal-600 */
+            color: white;
+            padding: 12px 22px;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: 500;
+            text-decoration: none;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+        }
+        
+        .back-link:hover {
+            background: #0f766e; /* bg-teal-700 */
+            transform: translateY(-2px);
+        }
+        
+        section {
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            /* MUDANÇA: Texto claro */
+            color: #f9fafb; /* text-gray-50 */
+            border-left: 5px solid #01920e; /* Cor de destaque mantida */
+            padding-left: 10px;
+            margin-bottom: 15px;
+        }
+
+        .profile-text {
+            text-align: justify;
+        }
+
+        .experience-item {
+            margin-bottom: 20px;
+            border-left: 3px solid #01920e; /* Cor de destaque mantida */
+            padding-left: 15px;
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+        }
+
+        .company {
+             /* MUDANÇA: Texto claro */
+            color: #f9fafb; /* text-gray-50 */
+        }
+
+        .period {
+             /* MUDANÇA: Texto claro */
+            color: #9ca3af; /* text-gray-400 */
+            font-style: italic;
+        }
+
+        .details ul {
+            padding-left: 18px;
+        }
+
+        .details li {
+            margin-bottom: 5px;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill {
+            background: #01920e;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            transition: transform 0.2s;
+        }
+
+        .skill:hover {
+            transform: scale(1.05);
+        }
+
+        .download-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #01920e;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: 500;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+            z-index: 100;
+        }
+
+        .download-btn:hover {
+            background: #0b5ed7;
+            transform: translateY(-2px);
+        }
+
+        @media print {
+            .download-btn, .back-link-container { display: none; }
+            body { background: white; padding: 0; color: #2c3e50; }
+            .container { background: white; box-shadow: none; padding: 20px; }
+            h1, h2, .company { color: #1b263b; }
+            .contact-item { color: #555; }
+            .period { color: #6c757d; }
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 25px; }
+            .contact-info { flex-direction: column; align-items: center; gap: 8px; }
+            .experience-header { flex-direction: column; }
+            .period { margin-top: 4px; }
+            
+            /* Ajuste dos botões para mobile */
+            .download-btn {
+                position: relative;
+                top: auto;
+                right: auto;
+                width: 100%;
+                margin-top: 20px; /* Adicionado espaço */
+                order: 2; /* Ordem no flex */
+            }
+            .back-link-container {
+                position: relative;
+                top: auto;
+                left: auto;
+                width: 100%;
+                margin-bottom: 20px;
+                order: 1; /* Ordem no flex */
+            }
+            .back-link {
+                display: block;
+                text-align: center;
+            }
+             /* Container para os botões no mobile */
+            .botoes-mobile {
+                display: flex;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ADICIONADO: Container dos botões para mobile -->
+    <div class="botoes-mobile">
+        <!-- ADICIONADO: Botão de Voltar -->
+        <div class="back-link-container">
+            <a href="index.html" class="back-link">⬅ Voltar ao Portfólio</a>
+        </div>
+        
+        <button class="download-btn" id="downloadPdf">📄 Baixar PDF</button>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Guilherme Kler Marques</h1>
+            <p class="subtitle">Técnico em Informática</p>
+            <div class="contact-info">
+                <span class="contact-item">📧 guikler10@gmail.com</span>
+                <span class="contact-item">📞 (11) 98064-3319</span>
+                <span class="contact-item">🔗 Guilherme-Kler-17404297</span>
+            </div>
+        </header>
+
+        <section>
+            <h2>Perfil Profissional</h2>
+            <p class="profile-text">
+                Sou Guilherme estudante do ensino médio técnico TI, gosto da área de tecnologia, inovação e criação de projetos práticos. Durante meus aprendizados, venho desenvolvendo programação, montagem e manutenção de computadores, além de realizar projetos experimentais e criativos para a solução de problemas técnicos.
+
+Tenho curiosidade e tenho facilidade para aprender novas ferramentas. Valorizo o trabalho em equipe, a troca de ideias e a busca constante por aprimoramento. Meu propósito é continuar crescendo na área de tecnologia, contribuindo com soluções eficientes, inovadoras e criativas.
+            </p>
+        </section>
+
+        <section>
+            <h2>Experiências e Projetos</h2>
+            <div class="experience-item">
+                <div class="experience-header">
+                    <span class="company">Projetos Acadêmicos e Pessoais</span>
+                </div>
+                <div class="details">
+                    <ul>
+                        <li>Desenvolvimento de interfaces em HTML, CSS e JavaScript</li>
+                        <li>Gerenciamento de banco de dados MySQL</li>
+                        <li>Criação de interfaces gráficas com Java Swing</li>
+                        <li>Montagem e manutenção de computadores</li>
+                        <li>Configuração de redes e suporte técnico</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Habilidades Técnicas</h2>
+            <div class="skills-container" id="skillsList"></div>
+        </section>
+
+        <section>
+            <h2>Formação Acadêmica</h2>
+            <div class="experience-item">
+                <div class="experience-header">
+                    <span class="company">Senac Nações Unidas</span>
+                    <span class="period">2023 - 2025</span>
+                </div>
+                <p><strong>Ensino Médio integrado ao curso Técnico em TI.</strong></p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const skillsList = document.getElementById('skillsList');
+        const downloadPdf = document.getElementById('downloadPdf');
+
+        const skills = ['JavaScript', 'CSS', 'HTML', 'Python', 'MySQL', 'Redes', 'Suporte Técnico'];
+
+        skills.forEach(skill => {
+            const skillElement = document.createElement('div');
+            skillElement.textContent = skill;
+            skillElement.classList.add('skill');
+            skillsList.appendChild(skillElement);
+        });
+
+        downloadPdf.addEventListener('click', () => {
+            const element = document.querySelector('.container');
+            const opt = {
+                margin: [10, 5, 10, 5],
+                filename: 'Curriculo_Guilherme Kler.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+            html2pdf().set(opt).from(element).save();
+        });
+    </script>
+
+</body>
+</html>
